@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Buju Bites — Something delicious is coming</title>
+    <meta name="description" content="Buju Bites is an upcoming food marketplace connecting food lovers with local restaurants, independent kitchens and food creators. Join the early access list." />
+    <meta name="theme-color" content="#23352B" />
+    <link rel="icon" type="image/png" href="/brand/bujubites-logo.png" />
+    <link rel="apple-touch-icon" href="/brand/bujubites-logo.png" />
+
+    <!-- Social sharing (set absolute URLs once the production domain is known) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Buju Bites" />
+    <meta property="og:title" content="Buju Bites — Something delicious is coming" />
+    <meta property="og:description" content="A new food marketplace for local restaurants, independent kitchens and food creators. Join the early access list." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Buju Bites — Something delicious is coming" />
+    <meta name="twitter:description" content="A new food marketplace for local restaurants, independent kitchens and food creators." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset="/img/hero-burger-828.avif 828w, /img/hero-burger-1280.avif 1280w, /img/hero-burger-1920.avif 1920w, /img/hero-burger-2560.avif 2560w"
+      imagesizes="(max-width: 899px) 100vw, 72vw" />
+
+    <script>
+      // Pick the language before first paint to avoid a flash of the wrong copy.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) d.classList.add('anim');
+        // Failsafe: if scripts never start, show everything rather than a blank stage.
+        setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('anim'); }, 5000);
+        try {
+          var saved = localStorage.getItem('bb-lang');
+          var lang = saved || ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+          d.lang = lang;
+        } catch (e) {}
+        if (reduce) d.classList.add('reduce-motion');
+      })();
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="nav" data-nav>
+      <a class="nav__logo" href="#top" aria-label="Buju Bites" data-scroll-link>
+        <img src="/brand/bujubites-logo-white.png" width="813" height="675" alt="Buju Bites — Your happy place" />
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#taste" data-scroll-link data-i18n="nav.taste">Taste</a>
+        <a href="#story" data-scroll-link data-i18n="nav.story">Our story</a>
+        <a href="#vendors" data-scroll-link data-i18n="nav.vendors">For vendors</a>
+      </nav>
+
+      <div class="nav__right">
+        <div class="lang" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
+        </div>
+        <a class="btn btn--orange btn--sm magnetic nav__cta" href="#waitlist" data-scroll-link>
+          <span class="btn__label" data-i18n="nav.cta">Get early access</span>
+        </a>
+        <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="nav__menu-lines" aria-hidden="true"></span>
+          <span class="sr-only" data-i18n="nav.menu">Menu</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" data-menu hidden>
+      <nav aria-label="Mobile">
+        <a href="#taste" data-scroll-link data-i18n="nav.taste">Taste</a>
+        <a href="#story" data-scroll-link data-i18n="nav.story">Our story</a>
+        <a href="#vendors" data-scroll-link data-i18n="nav.vendors">For vendors</a>
+        <a href="#waitlist" data-scroll-link data-i18n="nav.cta">Get early access</a>
+      </nav>
+    </div>
+
+    <main id="main">
+      <!-- ============ 00 · HERO — "Opening night" ============ -->
+      <section class="hero" id="top" data-bg="green" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__photo" data-hero-photo>
+          <bb-pic name="hero-burger" eager sizes="(max-width: 899px) 100vw, 72vw" alt="A stacked cheeseburger with lettuce and tomato on a dark wooden board" data-i18n-alt="alt.hero"></bb-pic>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow" data-hero-fade>
+            <span class="pulse" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Coming soon · A new food marketplace</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span class="line__in" data-i18n="hero.l1">Something</span></span>
+            <span class="line line--serif"><span class="line__in" data-i18n="hero.l2">delicious</span></span>
+            <span class="line line--orange"><span class="line__in" data-i18n="hero.l3">is coming.</span></span>
+          </h1>
+          <p class="hero__lead" data-hero-fade data-i18n="hero.lead">
+            Buju Bites is a new marketplace where food lovers discover local restaurants, independent kitchens and food creators — all in one happy place.
+          </p>
+          <div class="hero__ctas" data-hero-fade>
+            <a class="btn btn--lime magnetic" href="#waitlist" data-scroll-link>
+              <span class="btn__label" data-i18n="hero.cta">Join the waitlist</span>
+              <span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+            <a class="link-arrow" href="#waitlist" data-scroll-link data-role-link="vendor">
+              <span data-i18n="hero.vendor">I'm a food vendor</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Velvet curtains in brand orange: closed on load, peek open, then part on scroll -->
+        <div class="curtain curtain--left" aria-hidden="true" data-curtain="left"><div class="curtain__cloth"></div><span class="curtain__tie"></span></div>
+        <div class="curtain curtain--right" aria-hidden="true" data-curtain="right"><div class="curtain__cloth"></div><span class="curtain__tie"></span></div>
+
+        <div class="plaque" aria-hidden="true" data-plaque>
+          <img src="/brand/bujubites-logo-white.png" width="813" height="675" alt="" />
+          <span data-i18n="hero.presents">presents</span>
+        </div>
+
+        <!-- "Coming soon" tapes -->
+        <div class="tapes" aria-hidden="true">
+          <div class="tape tape--lime" data-tape="a"><div class="tape__inner"><div class="tape__track">
+            <span>Coming soon</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Get ready</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Get ready</span><i>✦</i>
+            <span>Coming soon</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Get ready</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Get ready</span><i>✦</i>
+          </div></div></div>
+          <div class="tape tape--orange" data-tape="b"><div class="tape__inner"><div class="tape__track">
+            <span>Próximamente</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Prepárate</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Prepárate</span><i>✦</i>
+            <span>Próximamente</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Prepárate</span><i>✦</i><span>Próximamente</span><i>✦</i><span>Coming soon</span><i>✦</i><span>Prepárate</span><i>✦</i>
+          </div></div></div>
+        </div>
+
+        <a class="scroll-cue" href="#taste" data-scroll-link data-hero-fade>
+          <span data-i18n="hero.scroll">Scroll for a taste</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- ============ 01 · A TASTE OF WHAT'S COMING ============ -->
+      <section class="taste" id="taste" data-bg="cream" aria-labelledby="taste-title">
+        <div class="taste__head">
+          <p class="eyebrow" data-i18n="taste.eyebrow">01 — A taste of what's coming</p>
+          <h2 class="display taste__title" id="taste-title" data-split>
+            <span class="line"><span class="line__in" data-i18n="taste.t1">Every craving.</span></span>
+            <span class="line line--serif"><span class="line__in" data-i18n="taste.t2">One happy place.</span></span>
+          </h2>
+          <p class="taste__intro" data-reveal data-i18n="taste.intro">From smash burgers to slow-cooked family recipes — a first look at what the kitchens near you are cooking up.</p>
+        </div>
+
+        <div class="taste__pin" data-taste-pin>
+          <div class="taste__track" data-taste-track>
+            <article class="dish dish--arch">
+              <span class="dish__no">01</span>
+              <h3 class="dish__word" data-i18n="dish.burgers">Burgers</h3>
+              <div class="dish__frame"><bb-pic name="burger" sizes="(max-width: 899px) 70vw, 30vw" alt="Juicy double cheeseburger" data-i18n-alt="alt.burger"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.burgers.n">Stacked, smashed &amp; sauced.</p>
+            </article>
+            <article class="dish dish--circle">
+              <span class="dish__no">02</span>
+              <h3 class="dish__word dish__word--outline" data-i18n="dish.pizza">Pizza</h3>
+              <div class="dish__frame"><bb-pic name="pizza" sizes="(max-width: 899px) 70vw, 32vw" alt="Wood-fired margherita pizza with fresh basil" data-i18n-alt="alt.pizza"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.pizza.n">Blistered crusts, bubbling cheese.</p>
+            </article>
+            <article class="dish dish--tilt">
+              <span class="dish__no">03</span>
+              <h3 class="dish__word" data-i18n="dish.tacos">Tacos</h3>
+              <div class="dish__frame"><span class="washi" aria-hidden="true"></span><bb-pic name="tacos" sizes="(max-width: 899px) 70vw, 26vw" alt="A row of colorful tacos with fresh toppings" data-i18n-alt="alt.tacos"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.tacos.n">Small tortillas. Big flavor.</p>
+            </article>
+            <article class="dish dish--wide">
+              <span class="dish__no">04</span>
+              <h3 class="dish__word dish__word--outline" data-i18n="dish.sandwiches">Sandwiches</h3>
+              <div class="dish__frame"><bb-pic name="sandwich" sizes="(max-width: 899px) 80vw, 36vw" alt="Toasted grilled sandwich with dipping sauces" data-i18n-alt="alt.sandwich"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.sandwiches.n">Pressed, piled &amp; perfectly toasted.</p>
+            </article>
+            <article class="dish dish--arch dish--arch-low">
+              <span class="dish__no">05</span>
+              <h3 class="dish__word" data-i18n="dish.desserts">Desserts</h3>
+              <div class="dish__frame"><bb-pic name="dessert" sizes="(max-width: 899px) 70vw, 26vw" alt="Layered raspberry cream cake" data-i18n-alt="alt.dessert"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.desserts.n">Always room for one more bite.</p>
+            </article>
+            <article class="dish dish--pill">
+              <span class="dish__no">06</span>
+              <h3 class="dish__word dish__word--outline" data-i18n="dish.drinks">Drinks</h3>
+              <div class="dish__frame"><bb-pic name="drink" sizes="(max-width: 899px) 60vw, 20vw" alt="Iced lime and mint drink" data-i18n-alt="alt.drink"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.drinks.n">Fresh, fizzy &amp; ice-cold.</p>
+            </article>
+            <article class="dish dish--circle dish--circle-lime">
+              <span class="dish__no">07</span>
+              <h3 class="dish__word" data-i18n="dish.healthy">Fresh &amp; healthy</h3>
+              <div class="dish__frame"><bb-pic name="healthy" sizes="(max-width: 899px) 70vw, 30vw" alt="Colorful salad bowl with avocado and chickpeas" data-i18n-alt="alt.healthy"></bb-pic></div>
+              <p class="dish__note" data-i18n="dish.healthy.n">Bright bowls that feel good.</p>
+            </article>
+            <article class="dish dish--duo">
+              <span class="dish__no">08</span>
+              <h3 class="dish__word dish__word--outline" data-i18n="dish.local">Local flavors</h3>
+              <div class="dish__media"><div class="dish__frame"><bb-pic name="curry" sizes="(max-width: 899px) 60vw, 22vw" alt="Bowls of rich, spiced curry" data-i18n-alt="alt.curry"></bb-pic></div>
+              <div class="dish__frame dish__frame--small"><bb-pic name="samosa" sizes="(max-width: 899px) 45vw, 16vw" alt="Golden samosas with green chili" data-i18n-alt="alt.samosa"></bb-pic></div></div>
+              <p class="dish__note" data-i18n="dish.local.n">Recipes with a hometown story.</p>
+            </article>
+            <div class="dish dish--end">
+              <p class="dish__end-text"><span data-i18n="taste.end1">And so much more,</span> <em data-i18n="taste.end2">from kitchens near you.</em></p>
+              <a class="btn btn--green magnetic" href="#waitlist" data-scroll-link><span class="btn__label" data-i18n="hero.cta">Join the waitlist</span><span class="btn__icon" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <div class="taste__progress" aria-hidden="true">
+            <span class="taste__progress-label" data-i18n="taste.scroll">Keep scrolling</span>
+            <span class="taste__bar"><span data-taste-bar></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 · OUR STORY ============ -->
+      <section class="story" id="story" data-bg="lime" aria-labelledby="story-title">
+        <p class="eyebrow" data-i18n="story.eyebrow">02 — Our story</p>
+        <h2 class="story__title" id="story-title">
+          <span class="story__row">
+            <span class="line"><span class="line__in" data-i18n="story.t1">Good food.</span></span>
+            <span class="pill" data-pill aria-hidden="true"><bb-pic name="table" sizes="20vw" alt=""></bb-pic></span>
+          </span>
+          <span class="story__row story__row--right">
+            <span class="pill pill--orange" data-pill aria-hidden="true"><bb-pic name="pancakes" sizes="20vw" alt=""></bb-pic></span>
+            <span class="line line--serif"><span class="line__in" data-i18n="story.t2">Great moods.</span></span>
+          </span>
+        </h2>
+
+        <div class="story__body">
+          <div class="story__media">
+            <div class="story__photo" data-parallax-wrap>
+              <bb-pic name="friends" sizes="(max-width: 899px) 92vw, 46vw" alt="Friends laughing and sharing food around a table" data-i18n-alt="alt.friends" data-parallax></bb-pic>
+            </div>
+            <svg class="badge" viewBox="0 0 200 200" aria-hidden="true" data-badge>
+              <defs><path id="badge-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+              <circle cx="100" cy="100" r="98" />
+              <text><textPath href="#badge-circle" data-i18n="story.badge">LOCAL ✦ FRESH ✦ TOGETHER ✦ LOCAL ✦ FRESH ✦ TOGETHER ✦</textPath></text>
+              <path class="badge__star" d="M100 70 L107 93 L130 100 L107 107 L100 130 L93 107 L70 100 L93 93 Z" />
+            </svg>
+          </div>
+
+          <div class="story__copy">
+            <p class="story__lead" data-reveal data-i18n="story.lead">Buju Bites is bringing food lovers and local food businesses together. One fresh, friendly marketplace to discover the kitchens around you, meet the people behind every plate and find the bites that make your day better.</p>
+            <ol class="pillars">
+              <li data-reveal><span class="pillars__no">01</span><h3 data-i18n="story.p1">Discover</h3><p data-i18n="story.p1d">Local favorites, hidden gems and your next obsession.</p></li>
+              <li data-reveal><span class="pillars__no">02</span><h3 data-i18n="story.p2">Connect</h3><p data-i18n="story.p2d">With the cooks, bakers and creators behind the food.</p></li>
+              <li data-reveal><span class="pillars__no">03</span><h3 data-i18n="story.p3">Enjoy</h3><p data-i18n="story.p3d">Good food, shared in good company.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 · FOR FOOD VENDORS ============ -->
+      <section class="vendors" id="vendors" data-bg="orange" aria-labelledby="vendors-title">
+        <div class="vendors__copy">
+          <p class="eyebrow" data-i18n="vendors.eyebrow">03 — For food vendors</p>
+          <h2 class="display vendors__title" id="vendors-title" data-split>
+            <span class="line"><span class="line__in" data-i18n="vendors.t1">Made by you.</span></span>
+            <span class="line line--serif"><span class="line__in" data-i18n="vendors.t2">Loved by many.</span></span>
+          </h2>
+          <p class="vendors__lead" data-reveal data-i18n="vendors.lead">Bring your flavors to a new audience. Join an upcoming marketplace built to celebrate local food and the people behind it.</p>
+          <ul class="vendors__who" data-reveal>
+            <li data-i18n="vendors.w1">Restaurants</li>
+            <li data-i18n="vendors.w2">Independent kitchens</li>
+            <li data-i18n="vendors.w3">Food creators</li>
+            <li data-i18n="vendors.w4">Cafés &amp; bakeries</li>
+          </ul>
+          <div class="vendors__cta" data-reveal>
+            <a class="btn btn--green magnetic" href="#waitlist" data-scroll-link data-role-link="vendor">
+              <span class="btn__label" data-i18n="vendors.cta">I'm a food vendor</span><span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+            <p data-i18n="vendors.ctaSub">Register your interest and be part of launch day.</p>
+          </div>
+        </div>
+
+        <div class="vendors__visual" aria-hidden="true">
+          <div class="vendors__plate" data-plate><bb-pic name="pizza-top" sizes="(max-width: 899px) 90vw, 46vw" alt=""></bb-pic></div>
+          <div class="phone" data-phone>
+            <div class="phone__screen">
+              <div class="phone__status"><span>9:41</span><span class="phone__island"></span><span class="phone__icons"><i></i><i></i><i></i></span></div>
+              <div class="phone__cover"><bb-pic name="flame" sizes="260px" alt=""></bb-pic><span class="phone__chip" data-i18n="phone.chip">Opening soon on Buju Bites</span></div>
+              <div class="phone__body">
+                <p class="phone__name" data-i18n="phone.name">Your kitchen</p>
+                <p class="phone__meta" data-i18n="phone.meta">Your flavors · Your story · Your fans</p>
+                <div class="phone__tabs"><span class="is-on" data-i18n="phone.tab1">Menu</span><span data-i18n="phone.tab2">Story</span></div>
+                <ul class="phone__list">
+                  <li><bb-pic name="tacos" sizes="64px" alt=""></bb-pic><div><b data-i18n="phone.i1">Signature dish</b><small data-i18n="phone.i1s">Your star recipe</small></div><span class="phone__add">+</span></li>
+                  <li><bb-pic name="samosa" sizes="64px" alt=""></bb-pic><div><b data-i18n="phone.i2">House favorite</b><small data-i18n="phone.i2s">The one everyone asks for</small></div><span class="phone__add">+</span></li>
+                  <li><bb-pic name="donuts" sizes="64px" alt=""></bb-pic><div><b data-i18n="phone.i3">Something sweet</b><small data-i18n="phone.i3s">For the sweet tooth</small></div><span class="phone__add">+</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="bubble" data-bubble><span class="bubble__dot"></span><span data-i18n="phone.bubble">Your menu, live soon</span></div>
+          <div class="vendors__chef" data-chef><bb-pic name="chef" sizes="(max-width: 899px) 34vw, 14vw" alt=""></bb-pic></div>
+        </div>
+      </section>
+
+      <!-- ============ 04 · EARLY ACCESS ============ -->
+      <section class="waitlist" id="waitlist" data-bg="cream" aria-labelledby="waitlist-title">
+        <div class="waitlist__floaters" aria-hidden="true">
+          <div class="floater floater--a" data-float="-60"><span class="washi"></span><bb-pic name="donuts" sizes="(max-width: 899px) 30vw, 16vw" alt=""></bb-pic></div>
+          <div class="floater floater--b" data-float="80"><span class="washi washi--orange"></span><bb-pic name="drink" sizes="(max-width: 899px) 30vw, 14vw" alt=""></bb-pic></div>
+          <div class="floater floater--c" data-float="-40"><span class="washi"></span><bb-pic name="burger" sizes="(max-width: 899px) 30vw, 15vw" alt=""></bb-pic></div>
+        </div>
+
+        <div class="waitlist__inner">
+          <p class="eyebrow" data-i18n="waitlist.eyebrow">04 — Early access</p>
+          <h2 class="waitlist__title" id="waitlist-title" data-split>
+            <span class="line"><span class="line__in" data-i18n="waitlist.t1">First</span></span>
+            <span class="line line--serif"><span class="line__in" data-i18n="waitlist.t2">in line?</span></span>
+          </h2>
+          <p class="waitlist__lead" data-reveal data-i18n="waitlist.lead">Get a little taste of what's next. Join our early access list and be among the first to discover Buju Bites.</p>
+
+          <div class="ticket" data-reveal>
+            <form class="ticket__main" data-waitlist-form novalidate>
+              <div class="ticket__top">
+                <span class="ticket__admit" data-i18n="ticket.admit">Admit one</span>
+                <span class="ticket__night" data-i18n="ticket.night">Opening night</span>
+              </div>
+
+              <fieldset class="role">
+                <legend data-i18n="form.role">I'm joining as</legend>
+                <label class="role__opt"><input type="radio" name="role" value="foodie" checked /><span data-i18n="form.foodie">A food lover</span></label>
+                <label class="role__opt"><input type="radio" name="role" value="vendor" /><span data-i18n="form.vendor">A food vendor</span></label>
+              </fieldset>
+
+              <div class="field">
+                <div class="field__control">
+                  <input class="field__input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" data-i18n-placeholder="form.placeholder" aria-describedby="form-status" />
+                <label class="field__label" for="email" data-i18n="form.email">Your email address</label>
+                </div>
+                <button class="btn btn--orange magnetic field__submit" type="submit">
+                  <span class="btn__label" data-i18n="form.submit">Notify me</span>
+                  <span class="btn__spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+              <!-- Honeypot: hidden from people, catches simple bots -->
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite" data-form-status></p>
+            </form>
+            <div class="ticket__stub" aria-hidden="true">
+              <span>Nº 001</span>
+              <span class="ticket__stub-text">BUJU BITES ✦ BUJU BITES</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" data-bg="green">
+      <div class="footer__marquee" aria-hidden="true">
+        <div class="footer__track">
+          <span>Coming soon</span><em>Próximamente</em><span>Coming soon</span><em>Próximamente</em><span>Coming soon</span><em>Próximamente</em>
+        </div>
+      </div>
+
+      <div class="footer__main">
+        <a class="footer__logo" href="#top" data-scroll-link aria-label="Buju Bites">
+          <img src="/brand/bujubites-logo-white.png" width="813" height="675" alt="Buju Bites — Your happy place" loading="lazy" />
+        </a>
+        <p class="footer__tag" data-i18n="footer.tag">Your next favorite bite is almost here.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#taste" data-scroll-link data-i18n="nav.taste">Taste</a>
+          <a href="#story" data-scroll-link data-i18n="nav.story">Our story</a>
+          <a href="#vendors" data-scroll-link data-i18n="nav.vendors">For vendors</a>
+          <a href="#waitlist" data-scroll-link data-i18n="nav.cta">Get early access</a>
+        </nav>
+        <div class="lang lang--footer" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">English</button>
+          <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">Español</button>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Buju Bites. <span data-i18n="footer.rights">All rights reserved.</span></p>
+        <a href="#top" data-scroll-link class="footer__top" data-i18n="footer.top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="cursor" aria-hidden="true" data-cursor><span data-cursor-label></span></div>
+  </body>
+</html>
